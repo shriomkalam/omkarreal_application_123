@@ -80,7 +80,7 @@ class _CleaningSuccesfulyState extends State<CleaningSuccesfuly> {
                       Text(
                         'Cleaning',
                         style: TextStyle(
-                          fontSize: 22.0,
+                          fontSize: 15.0,
                           fontWeight: FontWeight.w700,
                           color: Color(0xff09618E),
                           fontFamily: 'Inter',
@@ -111,14 +111,17 @@ class _CleaningSuccesfulyState extends State<CleaningSuccesfuly> {
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
                                       Text(
-                                        "Your Cleaning Request Submitted Successfully!.\n your tracking id is 1455ABF555",
+                                        "Your Cleaning Request Submitted Successfully!.\n your tracking id is:-",
                                         style: TextStyle(
-                                          fontSize: 19.0,
-                                          fontWeight: FontWeight.w700,
-                                          color: Colors.black,
-                                          fontFamily: 'Inter',
-                                        ),
+                                            color: Colors.black, fontSize: 12),
                                         textAlign: TextAlign.left,
+                                      ),
+                                      const SelectableText(
+                                        '23AS569KION',
+                                        textAlign: TextAlign.center,
+                                        style: TextStyle(
+                                            fontWeight: FontWeight.bold,
+                                            color: Colors.blue),
                                       ),
                                     ],
                                   ),

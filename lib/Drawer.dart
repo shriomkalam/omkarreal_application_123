@@ -1,20 +1,11 @@
 import 'dart:convert';
-
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
-
-// import 'package:omkar_development/Cleaning/Cleaning1Page.dart';
-// import 'package:omkar_development/Electrict/ElectricPage.dart';
-// import 'package:omkar_development/Logout.dart';
-// import 'package:omkar_development/Repair/RepairPage.dart';
-// import 'package:omkar_development/Security/SecurityPage.dart';
-// import 'package:omkar_development/Water%20Supply/WaterSupplyPage.dart';
-// import 'package:omkar_development/model/loginModel1.dart';
+import 'package:omkarreal_application_123/Tracerequest/TraceRequest.dart';
+import 'package:omkarreal_application_123/Water%20Supply/Notification.dart';
 import 'package:share_plus/share_plus.dart';
-
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
-
 import 'AboutAap.dart';
 import 'Cleaning/CleaningPage.dart';
 import 'Electrict/ElectricPage.dart';
@@ -94,7 +85,7 @@ class _Drawer1State extends State<Drawer1> {
     // print("ojhfgasdfgsjg${user1}");
     var ScreenSize = MediaQuery.of(context);
     return Scaffold(
-      drawer:drawer(),
+      drawer: drawer(),
       backgroundColor: Colors.white,
       appBar: AppBar(
         leading: Builder(
@@ -118,13 +109,25 @@ class _Drawer1State extends State<Drawer1> {
             "assets/images/omkar-logo 1.png",
           ),
         ),
-
         leadingWidth: 50,
         backgroundColor: Colors.white,
-        elevation: 1,
+        elevation: 2,
         foregroundColor: Colors.white,
         titleSpacing: -10,
-        // actions: [Image.asset("assets/images/Ellipse 27.png")],
+        actions: [
+          IconButton(
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const NOti()),
+              );
+            },
+            icon: const Icon(
+              Icons.notifications,
+              color: Colors.black,
+            ),
+          ),
+        ],
       ),
       body: SingleChildScrollView(
         child: Stack(
@@ -177,7 +180,7 @@ class _Drawer1State extends State<Drawer1> {
                               child: Text(
                                 'Services',
                                 style: TextStyle(
-                                  fontSize: 18,
+                                  fontSize: 15,
                                   fontWeight: FontWeight.w600,
                                   color: Color(0xff0060Af),
                                 ),
@@ -204,7 +207,7 @@ class _Drawer1State extends State<Drawer1> {
                                   highlightElevation: 0,
                                   child: Container(
                                     height: ScreenSize.size.height * 0.17,
-                                    width: ScreenSize.size.width * 0.25,
+                                    width: ScreenSize.size.width * 0.26,
                                     child: Column(
                                       mainAxisAlignment:
                                           MainAxisAlignment.center,
@@ -222,7 +225,7 @@ class _Drawer1State extends State<Drawer1> {
                                         Text(
                                           'Electricity',
                                           style: TextStyle(
-                                            fontSize: 15,
+                                            fontSize: 12,
                                             fontWeight: FontWeight.w600,
                                             color: Colors.white,
                                           ),
@@ -249,7 +252,7 @@ class _Drawer1State extends State<Drawer1> {
                                 child: MaterialButton(
                                   child: Container(
                                     height: ScreenSize.size.height * 0.17,
-                                    width: ScreenSize.size.width * 0.25,
+                                    width: ScreenSize.size.width * 0.26,
                                     child: Column(
                                       mainAxisAlignment:
                                           MainAxisAlignment.center,
@@ -262,7 +265,7 @@ class _Drawer1State extends State<Drawer1> {
                                         Text(
                                           'Cleaning',
                                           style: TextStyle(
-                                            fontSize: 15,
+                                            fontSize: 12,
                                             fontWeight: FontWeight.w600,
                                             color: Colors.white,
                                           ),
@@ -288,7 +291,7 @@ class _Drawer1State extends State<Drawer1> {
                                 child: MaterialButton(
                                   child: Container(
                                     height: ScreenSize.size.height * 0.17,
-                                    width: ScreenSize.size.width * 0.25,
+                                    width: ScreenSize.size.width * 0.26,
                                     child: Column(
                                       mainAxisAlignment:
                                           MainAxisAlignment.center,
@@ -301,7 +304,7 @@ class _Drawer1State extends State<Drawer1> {
                                         Text(
                                           'Security',
                                           style: TextStyle(
-                                            fontSize: 15,
+                                            fontSize: 12,
                                             fontWeight: FontWeight.w600,
                                             color: Colors.white,
                                           ),
@@ -326,20 +329,25 @@ class _Drawer1State extends State<Drawer1> {
                                 child: MaterialButton(
                                   child: Container(
                                     height: ScreenSize.size.height * 0.17,
-                                    width: ScreenSize.size.width * 0.25,
+                                    width: ScreenSize.size.width * 0.26,
                                     child: Column(
                                       mainAxisAlignment:
                                           MainAxisAlignment.center,
                                       children: [
                                         Container(
                                           height: ScreenSize.size.height * 0.08,
-                                          child: Image.asset(
-                                              "assets/images/Vector (1) (1).png"),
+                                          // child: Image.asset(
+                                          //     "assets/images/Vector (1) (1).png"),
+                                          child: Icon(
+                                            Icons.water_drop_sharp,
+                                            color: Colors.white,
+                                            size: 36.0,
+                                          ),
                                         ),
                                         Text(
                                           'Water Supply',
                                           style: TextStyle(
-                                            fontSize: 15,
+                                            fontSize: 12,
                                             fontWeight: FontWeight.w600,
                                             color: Colors.white,
                                           ),
@@ -364,7 +372,7 @@ class _Drawer1State extends State<Drawer1> {
                                 child: MaterialButton(
                                   child: Container(
                                     height: ScreenSize.size.height * 0.17,
-                                    width: ScreenSize.size.width * 0.25,
+                                    width: ScreenSize.size.width * 0.26,
                                     child: Column(
                                       mainAxisAlignment:
                                           MainAxisAlignment.center,
@@ -377,7 +385,7 @@ class _Drawer1State extends State<Drawer1> {
                                         Text(
                                           'Repair',
                                           style: TextStyle(
-                                            fontSize: 15,
+                                            fontSize: 12,
                                             fontWeight: FontWeight.w600,
                                             color: Colors.white,
                                           ),
@@ -409,9 +417,9 @@ class _Drawer1State extends State<Drawer1> {
                             child: Padding(
                               padding: const EdgeInsets.all(12.0),
                               child: Text(
-                                'Maintenance',
+                                'Trace Application status',
                                 style: TextStyle(
-                                  fontSize: 18,
+                                  fontSize: 15,
                                   fontWeight: FontWeight.w600,
                                   color: Color(0xff0060Af),
                                 ),
@@ -430,29 +438,68 @@ class _Drawer1State extends State<Drawer1> {
                           scrollDirection: Axis.horizontal,
                           child: Row(
                             children: [
+                              // Card(
+                              //   elevation: 7,
+                              //   color: Colors.amber,
+                              //   child: MaterialButton(
+                              //     child: Container(
+                              //       height: ScreenSize.size.height * 0.17,
+                              //       width: ScreenSize.size.width * 0.26,
+                              //       child: Column(
+                              //         mainAxisAlignment:
+                              //             MainAxisAlignment.center,
+                              //         children: [
+                              //           Container(
+                              //             height: ScreenSize.size.height * 0.07,
+                              //             child: Image.asset(
+                              //                 "assets/images/1-1.png"),
+                              //           ),
+                              //           SizedBox(
+                              //             height: ScreenSize.size.height * 0.01,
+                              //           ),
+                              //           Text(
+                              //             'Floor',
+                              //             style: TextStyle(
+                              //               fontSize: 12,
+                              //               fontWeight: FontWeight.w600,
+                              //               color: Colors.white,
+                              //             ),
+                              //             textAlign: TextAlign.start,
+                              //           ),
+                              //         ],
+                              //       ),
+                              //     ),
+                              //     onPressed: () {},
+                              //   ),
+                              // ),
                               Card(
                                 elevation: 7,
-                                color: Colors.amber,
+                                color: Color.fromARGB(255, 59, 108, 117),
                                 child: MaterialButton(
                                   child: Container(
                                     height: ScreenSize.size.height * 0.17,
-                                    width: ScreenSize.size.width * 0.25,
+                                    width: ScreenSize.size.width * 0.26,
                                     child: Column(
                                       mainAxisAlignment:
                                           MainAxisAlignment.center,
                                       children: [
                                         Container(
                                           height: ScreenSize.size.height * 0.07,
-                                          child: Image.asset(
-                                              "assets/images/1-1.png"),
+                                          // child: Image.asset(
+                                          //     "assets/images/1-2.png"),
+                                          child: Icon(
+                                            Icons.table_view_rounded,
+                                            color: Colors.white,
+                                            size: 40.0,
+                                          ),
                                         ),
                                         SizedBox(
                                           height: ScreenSize.size.height * 0.01,
                                         ),
                                         Text(
-                                          'Floor',
+                                          'Trace request\nservices status',
                                           style: TextStyle(
-                                            fontSize: 15,
+                                            fontSize: 12,
                                             fontWeight: FontWeight.w600,
                                             color: Colors.white,
                                           ),
@@ -461,41 +508,13 @@ class _Drawer1State extends State<Drawer1> {
                                       ],
                                     ),
                                   ),
-                                  onPressed: () {},
-                                ),
-                              ),
-                              Card(
-                                elevation: 7,
-                                color: Color.fromARGB(255, 171, 9, 63),
-                                child: MaterialButton(
-                                  child: Container(
-                                    height: ScreenSize.size.height * 0.17,
-                                    width: ScreenSize.size.width * 0.25,
-                                    child: Column(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.center,
-                                      children: [
-                                        Container(
-                                          height: ScreenSize.size.height * 0.07,
-                                          child: Image.asset(
-                                              "assets/images/1-2.png"),
-                                        ),
-                                        SizedBox(
-                                          height: ScreenSize.size.height * 0.01,
-                                        ),
-                                        Text(
-                                          'Roof',
-                                          style: TextStyle(
-                                            fontSize: 15,
-                                            fontWeight: FontWeight.w600,
-                                            color: Colors.white,
-                                          ),
-                                          textAlign: TextAlign.start,
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                  onPressed: () {},
+                                  onPressed: () {
+                                    Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                            builder: (context) =>
+                                                const Trace()));
+                                  },
                                 ),
                               ),
                               // Card(
@@ -521,7 +540,7 @@ class _Drawer1State extends State<Drawer1> {
                               child: Text(
                                 'Contract',
                                 style: TextStyle(
-                                  fontSize: 18,
+                                  fontSize: 15,
                                   fontWeight: FontWeight.w600,
                                   color: Color(0xff0060Af),
                                 ),
@@ -546,7 +565,7 @@ class _Drawer1State extends State<Drawer1> {
                                 child: MaterialButton(
                                   child: Container(
                                     height: ScreenSize.size.height * 0.17,
-                                    width: ScreenSize.size.width * 0.25,
+                                    width: ScreenSize.size.width * 0.26,
                                     child: Column(
                                       mainAxisAlignment:
                                           MainAxisAlignment.center,
@@ -562,7 +581,7 @@ class _Drawer1State extends State<Drawer1> {
                                         Text(
                                           'View Contract',
                                           style: TextStyle(
-                                            fontSize: 15,
+                                            fontSize: 12,
                                             fontWeight: FontWeight.w600,
                                             color: Colors.white,
                                           ),
@@ -596,7 +615,7 @@ class _Drawer1State extends State<Drawer1> {
                                         Text(
                                           'Renew Contract',
                                           style: TextStyle(
-                                            fontSize: 14,
+                                            fontSize: 12,
                                             fontWeight: FontWeight.w600,
                                             color: Colors.white,
                                           ),
@@ -631,7 +650,7 @@ class _Drawer1State extends State<Drawer1> {
                               child: Text(
                                 'Leave Request',
                                 style: TextStyle(
-                                  fontSize: 18,
+                                  fontSize: 15,
                                   fontWeight: FontWeight.w600,
                                   color: Color(0xff0060Af),
                                 ),
@@ -672,7 +691,7 @@ class _Drawer1State extends State<Drawer1> {
                                         Text(
                                           'Leave',
                                           style: TextStyle(
-                                            fontSize: 15,
+                                            fontSize: 13,
                                             fontWeight: FontWeight.w600,
                                             color: Colors.white,
                                           ),
@@ -699,255 +718,253 @@ class _Drawer1State extends State<Drawer1> {
     );
   }
 
-
- Drawer12(){
- Drawer(
-        // column holds all the widgets in the drawer
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.start,
-          children: <Widget>[
-            Expanded(
-              // ListView contains a group of widgets that scroll inside the drawer
-              child: ListView(
-                children: [
-                  DrawerHeader(
-                      decoration: BoxDecoration(
-                        color: Color.fromARGB(255, 154, 203, 243),
-                      ),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Padding(
-                            padding: const EdgeInsets.all(2.0),
-                            child: CircleAvatar(
-                              radius: 38,
-                              child: Icon(
-                                Icons.person,
-                                size: 30,
-                              ),
+  Drawer12() {
+    Drawer(
+      // column holds all the widgets in the drawer
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.start,
+        children: <Widget>[
+          Expanded(
+            // ListView contains a group of widgets that scroll inside the drawer
+            child: ListView(
+              children: [
+                DrawerHeader(
+                    decoration: BoxDecoration(
+                      color: Color.fromARGB(255, 154, 203, 243),
+                    ),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.all(2.0),
+                          child: CircleAvatar(
+                            radius: 38,
+                            child: Icon(
+                              Icons.person,
+                              size: 30,
                             ),
                           ),
-                          Column(
-                            children: [
-                              Container(
-                                child: Text("${user1}"),
-                              ),
-                              Container(
-                                child: Text("${email1}"),
-                              ),
-                            ],
-                          ),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.end,
-                            children: [
-                              Icon(
-                                Icons.edit,
-                                color: Colors.black,
-                              )
-                            ],
-                          ),
-                        ],
-                      )),
-                  ListTile(
-                    tileColor: Color(0xff66849D),
-                    minLeadingWidth: 0,
-                    minVerticalPadding: 0,
-                    contentPadding: EdgeInsets.only(left: 11),
-                    leading: Icon(
-                      Icons.home,
-                      color: Colors.white,
-                    ),
-                    onTap: () {
-                      Navigator.pushReplacement(
-                        context,
-                        MaterialPageRoute(
-                            builder: (context) => Drawer1(),
-                            maintainState: false),
-                      );
-                    },
-                    title: Text(
-                      'Home',
-                      style: TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w600,
-                        color: Color(0xffFFFFFF),
-                      ),
-                      textAlign: TextAlign.start,
-                    ),
-                  ),
-                  ListTile(
-                    tileColor: Color(0xff66849D),
-                    minLeadingWidth: 0,
-                    minVerticalPadding: 0,
-                    contentPadding: EdgeInsets.only(left: 11),
-                    leading: Icon(
-                      Icons.apps,
-                      color: Colors.white,
-                    ),
-                    onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                            builder: (context) => AboutAap()),
-                      );
-                    },
-                    title: Text(
-                      'About App',
-                      style: TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w600,
-                        color: Colors.white,
-                      ),
-                      textAlign: TextAlign.start,
-                    ),
-                  ),
-                  ListTile(
-                    tileColor: Color(0xff66849D),
-                    minLeadingWidth: 0,
-                    minVerticalPadding: 0,
-                    contentPadding: EdgeInsets.only(left: 11),
-                    leading: Icon(
-                      Icons.share,
-                      color: Colors.white,
-                    ),
-                    onTap: () {
-                  Share.share("com.example.omkar_development");
-                    },
-                    title: Text(
-                      'Share App',
-                      style: TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w600,
-                        color: Colors.white,
-                      ),
-                      textAlign: TextAlign.start,
-                    ),
-                  ),
-                  ListTile(
-                    tileColor: Color(0xff66849D),
-                    minLeadingWidth: 0,
-                    minVerticalPadding: 0,
-                    contentPadding: EdgeInsets.only(left: 11),
-                    leading: Icon(
-                      Icons.thumb_up,
-                      color: Colors.white,
-                    ),
-                    onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(builder: (context) => Rate()),
-                      );
-                    },
-                    title: Text(
-                      'Rate App',
-                      style: TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w600,
-                        color: Colors.white,
-                      ),
-                      textAlign: TextAlign.start,
-                    ),
-                  ),
-                  ListTile(
-                    tileColor: Color(0xff66849D),
-                    minLeadingWidth: 0,
-                    minVerticalPadding: 0,
-                    contentPadding: EdgeInsets.only(left: 11),
-                    leading: Icon(
-                      Icons.info,
-                      color: Colors.white,
-                    ),
-                    onTap: () {
-                      // Navigator.pushReplacement(
-                      //   context,
-                      //   MaterialPageRoute(
-                      //       builder: (context) => Repair(),
-                      //       maintainState: false),
-                      // );
-                    },
-                    title: Text(
-                      'FAQ',
-                      style: TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w600,
-                        color: Colors.white,
-                      ),
-                      textAlign: TextAlign.start,
-                    ),
-                  ),
-                  ListTile(
-                    tileColor: Color(0xff66849D),
-                    minLeadingWidth: 0,
-                    minVerticalPadding: 0,
-                    contentPadding: EdgeInsets.only(left: 11),
-                    leading: Icon(
-                      Icons.logout_sharp,
-                      color: Colors.white,
-                    ),
-                    onTap: () async {
-                      // final SharedPreferences prefs = await prefs;
-                      // prefs.setBool("isLoggedIn", false);
-                      // showSimpleNotification(Text("You are logged Out"),
-                      // background: Colors.red);
-                      showDialog(
-                          useRootNavigator: true,
-                          context: context,
-                          builder: (BuildContext context) {
-                            return Logout();
-                          });
-                    },
-                    title: Text(
-                      'Logout',
-                      style: TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w600,
-                        color: Colors.white,
-                      ),
-                      textAlign: TextAlign.start,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            // This container holds the align
-
-            Container(
-                // This align moves the children to the bottom
-                child: Align(
-                    alignment: FractionalOffset.bottomCenter,
-                    // This container holds all the children that will be aligned
-                    // on the bottom and should not scroll with the above ListView
-                    child: Container(
-                        child: Column(
-                      children: <Widget>[
-                        Divider(),
-                        // ListTile(
-                        //     leading: Icon(Icons.settings),
-                        //     title: Text('Settings')),
-                        ListTile(
-                            // minLeadingWidth: 0.1,
-                            // title: Row(
-                            //   mainAxisAlignment: MainAxisAlignment.center,
-                            //   children: [
-                            //     // Container(
-                            //     //     width: 140,
-                            //     //     child: Image.asset(
-                            //     //         "assets/images/omkar-logo.png")),
-                            //     // Container(
-                            //     //   child: Text('Version v.01'),
-                            //     // )
-                            //   ],
-                            // ),
-                            title: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
+                        ),
+                        Column(
                           children: [
-                            Text('Version v.01'),
+                            Container(
+                              child: Text("${user1}"),
+                            ),
+                            Container(
+                              child: Text("${email1}"),
+                            ),
                           ],
-                        ))
+                        ),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          children: [
+                            Icon(
+                              Icons.edit,
+                              color: Colors.black,
+                            )
+                          ],
+                        ),
                       ],
-                    ))))
-          ],
-        ),
-      );
-}
+                    )),
+                ListTile(
+                  tileColor: Color(0xff66849D),
+                  minLeadingWidth: 0,
+                  minVerticalPadding: 0,
+                  contentPadding: EdgeInsets.only(left: 11),
+                  leading: Icon(
+                    Icons.home,
+                    color: Colors.white,
+                  ),
+                  onTap: () {
+                    Navigator.pushReplacement(
+                      context,
+                      MaterialPageRoute(
+                          builder: (context) => Drawer1(),
+                          maintainState: false),
+                    );
+                  },
+                  title: Text(
+                    'Home',
+                    style: TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w600,
+                      color: Color(0xffFFFFFF),
+                    ),
+                    textAlign: TextAlign.start,
+                  ),
+                ),
+                ListTile(
+                  tileColor: Color(0xff66849D),
+                  minLeadingWidth: 0,
+                  minVerticalPadding: 0,
+                  contentPadding: EdgeInsets.only(left: 11),
+                  leading: Icon(
+                    Icons.apps,
+                    color: Colors.white,
+                  ),
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (context) => AboutAap()),
+                    );
+                  },
+                  title: Text(
+                    'About App',
+                    style: TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w600,
+                      color: Colors.white,
+                    ),
+                    textAlign: TextAlign.start,
+                  ),
+                ),
+                ListTile(
+                  tileColor: Color(0xff66849D),
+                  minLeadingWidth: 0,
+                  minVerticalPadding: 0,
+                  contentPadding: EdgeInsets.only(left: 11),
+                  leading: Icon(
+                    Icons.share,
+                    color: Colors.white,
+                  ),
+                  onTap: () {
+                    Share.share("com.example.omkar_development");
+                  },
+                  title: Text(
+                    'Share App',
+                    style: TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w600,
+                      color: Colors.white,
+                    ),
+                    textAlign: TextAlign.start,
+                  ),
+                ),
+                ListTile(
+                  tileColor: Color(0xff66849D),
+                  minLeadingWidth: 0,
+                  minVerticalPadding: 0,
+                  contentPadding: EdgeInsets.only(left: 11),
+                  leading: Icon(
+                    Icons.thumb_up,
+                    color: Colors.white,
+                  ),
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (context) => Rate()),
+                    );
+                  },
+                  title: Text(
+                    'Rate App',
+                    style: TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w600,
+                      color: Colors.white,
+                    ),
+                    textAlign: TextAlign.start,
+                  ),
+                ),
+                ListTile(
+                  tileColor: Color(0xff66849D),
+                  minLeadingWidth: 0,
+                  minVerticalPadding: 0,
+                  contentPadding: EdgeInsets.only(left: 11),
+                  leading: Icon(
+                    Icons.info,
+                    color: Colors.white,
+                  ),
+                  onTap: () {
+                    // Navigator.pushReplacement(
+                    //   context,
+                    //   MaterialPageRoute(
+                    //       builder: (context) => Repair(),
+                    //       maintainState: false),
+                    // );
+                  },
+                  title: Text(
+                    'FAQ',
+                    style: TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w600,
+                      color: Colors.white,
+                    ),
+                    textAlign: TextAlign.start,
+                  ),
+                ),
+                ListTile(
+                  tileColor: Color(0xff66849D),
+                  minLeadingWidth: 0,
+                  minVerticalPadding: 0,
+                  contentPadding: EdgeInsets.only(left: 11),
+                  leading: Icon(
+                    Icons.logout_sharp,
+                    color: Colors.white,
+                  ),
+                  onTap: () async {
+                    // final SharedPreferences prefs = await prefs;
+                    // prefs.setBool("isLoggedIn", false);
+                    // showSimpleNotification(Text("You are logged Out"),
+                    // background: Colors.red);
+                    showDialog(
+                        useRootNavigator: true,
+                        context: context,
+                        builder: (BuildContext context) {
+                          return Logout();
+                        });
+                  },
+                  title: Text(
+                    'Logout',
+                    style: TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w600,
+                      color: Colors.white,
+                    ),
+                    textAlign: TextAlign.start,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          // This container holds the align
+
+          Container(
+              // This align moves the children to the bottom
+              child: Align(
+                  alignment: FractionalOffset.bottomCenter,
+                  // This container holds all the children that will be aligned
+                  // on the bottom and should not scroll with the above ListView
+                  child: Container(
+                      child: Column(
+                    children: <Widget>[
+                      Divider(),
+                      // ListTile(
+                      //     leading: Icon(Icons.settings),
+                      //     title: Text('Settings')),
+                      ListTile(
+                          // minLeadingWidth: 0.1,
+                          // title: Row(
+                          //   mainAxisAlignment: MainAxisAlignment.center,
+                          //   children: [
+                          //     // Container(
+                          //     //     width: 140,
+                          //     //     child: Image.asset(
+                          //     //         "assets/images/omkar-logo.png")),
+                          //     // Container(
+                          //     //   child: Text('Version v.01'),
+                          //     // )
+                          //   ],
+                          // ),
+                          title: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text('Version v.01'),
+                        ],
+                      ))
+                    ],
+                  ))))
+        ],
+      ),
+    );
+  }
 }

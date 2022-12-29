@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:omkarreal_application_123/Demo/Editprofile.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'AboutAap.dart';
 import 'AboutAap1.dart';
 import 'Drawer.dart';
-import 'EditProfile.dart';
 import 'FAQ.dart';
 import 'Logout.dart';
 import 'RateAap.dart';

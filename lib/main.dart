@@ -3,7 +3,6 @@ import 'package:flutter/services.dart';
 import 'package:overlay_support/overlay_support.dart';
 import 'Demo/nav.dart';
 import 'Drawer.dart';
-import 'EditProfile.dart';
 import 'Electrict/ElectricPage.dart';
 import 'HomePage.dart';
 import 'LogInPage.dart';

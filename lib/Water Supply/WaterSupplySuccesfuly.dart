@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:omkarreal_application_123/Drawer.dart';
 // import 'package:omkar_development/Drawer.dart';
 // import 'package:omkar_development/Electrict/ElectricPage.dart';
 
@@ -81,7 +82,7 @@ class _WaterSupplySuccesfulyState extends State<WaterSupplySuccesfuly> {
                       Text(
                         'Water Supply',
                         style: TextStyle(
-                          fontSize: 22.0,
+                          fontSize: 15.0,
                           fontWeight: FontWeight.w700,
                           color: Color(0xff09618E),
                           fontFamily: 'Inter',
@@ -112,14 +113,17 @@ class _WaterSupplySuccesfulyState extends State<WaterSupplySuccesfuly> {
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
                                       Text(
-                                        "Your Water Supply Request Submitted Successfully!.\n your tracking id is 1455ABF555",
+                                        "Your Water Supply Request Submitted Successfully!.\n your tracking id is:-",
                                         style: TextStyle(
-                                          fontSize: 19.0,
-                                          fontWeight: FontWeight.w700,
-                                          color: Colors.black,
-                                          fontFamily: 'Inter',
-                                        ),
+                                            color: Colors.black, fontSize: 12),
                                         textAlign: TextAlign.left,
+                                      ),
+                                      const SelectableText(
+                                        '23AS569KION',
+                                        textAlign: TextAlign.center,
+                                        style: TextStyle(
+                                            fontWeight: FontWeight.bold,
+                                            color: Colors.blue),
                                       ),
                                     ],
                                   ),
@@ -165,12 +169,12 @@ class _WaterSupplySuccesfulyState extends State<WaterSupplySuccesfuly> {
                             ),
                             onPressed: () {
                               Navigator.pop(context);
-                              // Navigator.push(
-                              //   context,
-                              //   MaterialPageRoute(
-                              //     builder: (context) => const Drawer1(),
-                              //   ),
-                              // );
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => const Drawer1(),
+                                ),
+                              );
                             },
                           ))
                     ],

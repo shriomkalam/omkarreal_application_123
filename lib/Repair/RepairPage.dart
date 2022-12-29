@@ -101,14 +101,13 @@ class _RepairState extends State<Repair> {
     });
   }
 
-  String dropdownvalue = 'Full ware house cleaning';
+  String dropdownvalue = 'Request for repair';
   String dropdownvalue1 = 'A1';
-
+  String? selectedValue1;
+  String? selectedValue2;
   var items = [
-    'Full ware house cleaning',
-    'Wash room cleaning',
-    'Racking or floor cleaning',
-    'Outside road cleaning'
+    'Request for repair',
+    'other',
   ];
   var items1 = [
     'A1',
@@ -153,6 +152,7 @@ class _RepairState extends State<Repair> {
     var ScreenSize = MediaQuery.of(context);
     return SafeArea(
         child: Scaffold(
+      backgroundColor: Colors.white,
       resizeToAvoidBottomInset: false,
       appBar: AppBar(
         leading: Builder(
@@ -202,7 +202,7 @@ class _RepairState extends State<Repair> {
             //   ],
             // ),
             Dialog(
-              insetPadding: EdgeInsets.fromLTRB(6, 50, 6, 50),
+              insetPadding: EdgeInsets.fromLTRB(6, 25, 6, 50),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(9),
               ),
@@ -271,71 +271,54 @@ class _RepairState extends State<Repair> {
                                                             6)),
                                                 child: Padding(
                                                   padding:
-                                                      const EdgeInsets.all(1.0),
+                                                      const EdgeInsets.all(2.0),
                                                   child:
                                                       DropdownButtonHideUnderline(
                                                     child: ButtonTheme(
                                                       alignedDropdown: true,
                                                       child: DropdownButton2(
-                                                        dropdownDecoration:
-                                                            BoxDecoration(
-                                                                borderRadius:
-                                                                    BorderRadius
-                                                                        .circular(
-                                                                            10)),
-                                                        buttonDecoration:
-                                                            BoxDecoration(
-                                                                borderRadius:
-                                                                    BorderRadius
-                                                                        .circular(
-                                                                            14)),
-                                                        // scrollbarThickness: 1,
-                                                        scrollbarRadius:
-                                                            Radius.circular(40),
-                                                        // menuMaxHeight: 100,
-                                                        isDense: false,
-
-                                                        isExpanded: true,
-                                                        underline: SizedBox(),
-
-                                                        // Initial Value
-                                                        value: dropdownvalue,
-
-                                                        // Down Arrow Icon
-
-                                                        icon: const Icon(
-                                                            Icons
-                                                                .arrow_drop_down,
-                                                            color: Color(
-                                                                0xff0060AF)),
-                                                        iconSize: 20,
-
-                                                        // Array list of items
-                                                        items: items.map(
-                                                            (String items) {
-                                                          return DropdownMenuItem(
-                                                            value: items,
-                                                            child: Text(
-                                                              items,
-                                                              textAlign:
-                                                                  TextAlign
-                                                                      .start,
-                                                              style: TextStyle(
-                                                                  fontSize: 15,
-                                                                  color: Color(
-                                                                      0xff0060AF)),
-                                                            ),
-                                                          );
-                                                        }).toList(),
-                                                        // After selecting the desired option,it will
-                                                        // change button value to selected value
-                                                        onChanged:
-                                                            (String? newValue) {
+                                                        hint: Text(
+                                                          'Please select Request/complaint',
+                                                          style: TextStyle(
+                                                              fontSize: 12,
+                                                              color: Color
+                                                                  .fromRGBO(
+                                                                      0,
+                                                                      96,
+                                                                      175,
+                                                                      1)),
+                                                        ),
+                                                        items: items
+                                                            .map((items) =>
+                                                                DropdownMenuItem<
+                                                                    String>(
+                                                                  value: items,
+                                                                  child: Text(
+                                                                    items,
+                                                                    textAlign:
+                                                                        TextAlign
+                                                                            .justify,
+                                                                    style: TextStyle(
+                                                                        color: Color(
+                                                                          0xff0060AF,
+                                                                        ),
+                                                                        fontSize: 12),
+                                                                  ),
+                                                                ))
+                                                            .toList(),
+                                                        value: selectedValue1,
+                                                        onChanged: (value) {
                                                           setState(() {
-                                                            dropdownvalue =
-                                                                newValue!;
+                                                            selectedValue1 =
+                                                                value as String;
                                                           });
                                                         },
+                                                        itemPadding:
+                                                            EdgeInsets.only(
+                                                                left: 0),
+                                                        // buttonHeight: 40,
+                                                        // buttonWidth: 140,
+                                                        // itemHeight: 40,
                                                       ),
                                                     ),
                                                   ),
@@ -385,64 +368,48 @@ class _RepairState extends State<Repair> {
                                                     child: ButtonTheme(
                                                       alignedDropdown: true,
                                                       child: DropdownButton2(
-                                                        dropdownDecoration:
-                                                            BoxDecoration(
-                                                                borderRadius:
-                                                                    BorderRadius
-                                                                        .circular(
-                                                                            10)),
-                                                        buttonDecoration:
-                                                            BoxDecoration(
-                                                                borderRadius:
-                                                                    BorderRadius
-                                                                        .circular(
-                                                                            14)),
-                                                        // scrollbarThickness: 1,
-                                                        scrollbarRadius:
-                                                            Radius.circular(40),
-                                                        // menuMaxHeight: 100,
-                                                        isDense: false,
-
-                                                        isExpanded: true,
-                                                        underline: SizedBox(),
-
-                                                        // Initial Value
-                                                        value: dropdownvalue1,
-
-                                                        // Down Arrow Icon
-
-                                                        icon: const Icon(
-                                                            Icons
-                                                                .arrow_drop_down,
-                                                            color: Color(
-                                                                0xff0060AF)),
-                                                        iconSize: 20,
-
-                                                        // Array list of items
-                                                        items: items1.map(
-                                                            (String items1) {
-                                                          return DropdownMenuItem(
-                                                            value: items1,
-                                                            child: Text(
-                                                              items1,
-                                                              textAlign:
-                                                                  TextAlign
-                                                                      .center,
-                                                              style: TextStyle(
-                                                                  color: Color(
-                                                                      0xff0060AF)),
-                                                            ),
-                                                          );
-                                                        }).toList(),
-                                                        // After selecting the desired option,it will
-                                                        // change button value to selected value
-                                                        onChanged:
-                                                            (String? newValue) {
+                                                        hint: Text(
+                                                          'Please select gala number',
+                                                          style: TextStyle(
+                                                              fontSize: 12,
+                                                              color: Color
+                                                                  .fromRGBO(
+                                                                      0,
+                                                                      96,
+                                                                      175,
+                                                                      1)),
+                                                        ),
+                                                        items: items1
+                                                            .map((items1) =>
+                                                                DropdownMenuItem<
+                                                                    String>(
+                                                                  value: items1,
+                                                                  child: Text(
+                                                                    items1,
+                                                                    textAlign:
+                                                                        TextAlign
+                                                                            .justify,
+                                                                    style: TextStyle(
+                                                                        color: Color(
+                                                                          0xff0060AF,
+                                                                        ),
+                                                                        fontSize: 12),
+                                                                  ),
+                                                                ))
+                                                            .toList(),
+                                                        value: selectedValue2,
+                                                        onChanged: (value) {
                                                           setState(() {
-                                                            dropdownvalue1 =
-                                                                newValue!;
+                                                            selectedValue2 =
+                                                                value as String;
                                                           });
                                                         },
+                                                        itemPadding:
+                                                            EdgeInsets.only(
+                                                                left: 30),
+                                                        // buttonHeight: 40,
+                                                        // buttonWidth: 140,
+                                                        // itemHeight: 40,
                                                       ),
                                                     ),
                                                   ),
@@ -495,9 +462,11 @@ class _RepairState extends State<Repair> {
                             Container(
                               width: ScreenSize.size.width * 0.6,
                               child: DateTimePicker(
+                                initialDate: null,
+                                initialTime: null,
                                 type: DateTimePickerType.dateTimeSeparate,
                                 dateMask: 'd MMM, yyyy',
-                                initialValue: DateTime.now().toString(),
+                                initialValue: null,
                                 firstDate: DateTime(2000),
                                 lastDate: DateTime(2100),
                                 dateLabelText: 'Date',
@@ -712,52 +681,25 @@ class _RepairState extends State<Repair> {
                       children: [
                         Container(
                           width: ScreenSize.size.width * 0.87,
-                          // height:
-                          // ScreenSize.size.height * 0.13,
-                          decoration: BoxDecoration(
-                              border: Border.all(color: Color(0xff0060AF)),
-                              borderRadius: BorderRadius.only(
-                                  topLeft: Radius.circular(8.0),
-                                  topRight: Radius.circular(8.0),
-                                  bottomLeft: Radius.circular(8.0),
-                                  bottomRight: Radius.circular(8.0)),
-                              // color: Color.fromARGB(255, 247, 237, 231),
-                              color: Colors.white),
-                          height: ScreenSize.size.height * 0.12,
-                          child: Padding(
-                            padding: const EdgeInsets.all(2.0),
-                            child: Form(
-                              // key: _formkey,
-                              child: Column(
-                                children: [
-                                  TextFormField(
-                                    // controller: _controller,
-
-                                    // controller: _confirmpassword,
-                                    // validator: (String? value) {
-                                    //   if (value == null || value.trim().length == 0) {
-                                    //     return "";
-                                    //   }
-                                    //   return null;
-                                    // },
-                                    // minLines: 5,
-                                    // maxLines: 3,
-
-                                    decoration: InputDecoration(
-                                      hintStyle: TextStyle(
-                                        fontSize: 15.0,
-                                        fontWeight: FontWeight.w600,
-                                        color: Color(0xff818181),
-                                        fontFamily: 'Montserrat Alternates',
-                                      ),
-                                      border: InputBorder.none,
-                                    ),
-                                  ),
-                                ],
+                          child: ConstrainedBox(
+                            //  fit: FlexFit.loose,
+                            constraints: BoxConstraints(
+                                // maxHeight: height,//when it reach the max it will use scroll
+                                // maxWidth: width,
+                                ),
+                            child: const TextField(
+                              keyboardType: TextInputType.multiline,
+                              maxLines: null,
+                              minLines: 1,
+                              decoration: InputDecoration(
+                                // fillColor: Colors.blueAccent,
+                                filled: true,
+                                hintText: "Enter description",
+                                border: InputBorder.none,
                               ),
                             ),
                           ),
-                        ),
+                        )
                       ],
                     ),
                     SizedBox(

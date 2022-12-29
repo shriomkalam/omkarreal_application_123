@@ -81,7 +81,7 @@ class _SecuritySuccesfulyState extends State<SecuritySuccesfuly> {
                       Text(
                         'Security',
                         style: TextStyle(
-                          fontSize: 22.0,
+                          fontSize: 15.0,
                           fontWeight: FontWeight.w700,
                           color: Color(0xff09618E),
                           fontFamily: 'Inter',
@@ -112,14 +112,17 @@ class _SecuritySuccesfulyState extends State<SecuritySuccesfuly> {
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
                                       Text(
-                                        "Your Security Request Submitted Successfully!.\n your tracking id is 1455ABF555",
+                                        "Your Security Request Submitted Successfully!.\n your tracking id is:-",
                                         style: TextStyle(
-                                          fontSize: 19.0,
-                                          fontWeight: FontWeight.w700,
-                                          color: Colors.black,
-                                          fontFamily: 'Inter',
-                                        ),
+                                            color: Colors.black, fontSize: 12),
                                         textAlign: TextAlign.left,
+                                      ),
+                                      const SelectableText(
+                                        '23AS569KION',
+                                        textAlign: TextAlign.center,
+                                        style: TextStyle(
+                                            fontWeight: FontWeight.bold,
+                                            color: Colors.blue),
                                       ),
                                     ],
                                   ),
@@ -156,7 +159,7 @@ class _SecuritySuccesfulyState extends State<SecuritySuccesfuly> {
                                 shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(4.0))),
                             child: Text(
-                              "Back",
+                              "ok",
                               style: TextStyle(
                                 fontSize: 12.0,
                                 fontWeight: FontWeight.w300,
