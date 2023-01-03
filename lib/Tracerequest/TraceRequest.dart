@@ -139,13 +139,24 @@ class _TraceState extends State<Trace> {
                               child: Row(
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
-                                  Text(
-                                    'view & Track Applied Services',
-                                    style: TextStyle(
-                                      fontSize: 15.0,
-                                      fontWeight: FontWeight.w700,
-                                      color: Color.fromARGB(255, 178, 181, 182),
-                                      fontFamily: 'Inter',
+                                  Container(
+                                    width: ScreenSize.size.width * 0.10,
+                                    child: Icon(
+                                      Icons.receipt_long_rounded,
+                                      size: 25,
+                                    ),
+                                  ),
+                                  Container(
+                                    width: ScreenSize.size.width * 0.79,
+                                    child: Text(
+                                      'View & Track Applied Services',
+                                      style: TextStyle(
+                                        fontSize: 15.0,
+                                        fontWeight: FontWeight.w700,
+                                        color:
+                                            Color.fromARGB(255, 178, 181, 182),
+                                        fontFamily: 'Inter',
+                                      ),
                                     ),
                                   ),
                                 ],
@@ -321,13 +332,21 @@ class _TraceState extends State<Trace> {
                               child: Row(
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
-                                  Text(
-                                    'view & Track Applied Services',
-                                    style: TextStyle(
-                                      fontSize: 15.0,
-                                      fontWeight: FontWeight.w700,
-                                      color: Color.fromARGB(255, 178, 181, 182),
-                                      fontFamily: 'Inter',
+                                  Icon(Icons.on_device_training_outlined),
+                                  SizedBox(
+                                    width: ScreenSize.size.width * 0.02,
+                                  ),
+                                  Container(
+                                    width: ScreenSize.size.width * 0.79,
+                                    child: Text(
+                                      'view & Track Applied Services',
+                                      style: TextStyle(
+                                        fontSize: 15.0,
+                                        fontWeight: FontWeight.w700,
+                                        color:
+                                            Color.fromARGB(255, 178, 181, 182),
+                                        fontFamily: 'Inter',
+                                      ),
                                     ),
                                   ),
                                 ],

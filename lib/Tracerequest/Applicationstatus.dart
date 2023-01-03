@@ -130,7 +130,7 @@ class _ApplicationState extends State<Application> {
                             ),
                             Container(
                               decoration: BoxDecoration(
-                                  color: Color.fromARGB(255, 59, 59, 59),
+                                  color: Colors.blueGrey,
                                   borderRadius: BorderRadius.only(
                                       topLeft: Radius.circular(8.0),
                                       topRight: Radius.circular(8.0))),
@@ -143,40 +143,48 @@ class _ApplicationState extends State<Application> {
                                     children: [
                                       Container(
                                           height: ScreenSize.size.height * 0.08,
-                                          width: ScreenSize.size.width * 0.10,
-                                          child: Image.asset(
-                                              "assets/images/thisisthe.jpg")),
+                                          width: ScreenSize.size.width * 0.14,
+                                          child: Icon(
+                                            Icons.person,
+                                            size: 30,
+                                          )),
                                     ],
                                   ),
                                   Column(
                                     children: [
-                                      Row(
-                                        children: [
-                                          Text(
-                                            "Application id",
-                                            style: TextStyle(
-                                              letterSpacing: 1.2,
-                                              fontSize: 13.0,
-                                              fontWeight: FontWeight.w700,
-                                              color: Colors.white,
-                                              fontFamily: 'Inter',
+                                      Container(
+                                        width: ScreenSize.size.width * 0.80,
+                                        child: Row(
+                                          children: [
+                                            Text(
+                                              "Application id",
+                                              style: TextStyle(
+                                                letterSpacing: 1.2,
+                                                fontSize: 13.0,
+                                                fontWeight: FontWeight.w700,
+                                                color: Colors.white,
+                                                fontFamily: 'Inter',
+                                              ),
                                             ),
-                                          ),
-                                        ],
+                                          ],
+                                        ),
                                       ),
-                                      Row(
-                                        children: [
-                                          Text(
-                                            "54HV78G90",
-                                            style: TextStyle(
-                                              letterSpacing: 1.2,
-                                              fontSize: 13.0,
-                                              fontWeight: FontWeight.w700,
-                                              color: Colors.white,
-                                              fontFamily: 'Inter',
+                                      Container(
+                                        width: ScreenSize.size.width * 0.80,
+                                        child: Row(
+                                          children: [
+                                            Text(
+                                              "54HV78G90",
+                                              style: TextStyle(
+                                                letterSpacing: 1.2,
+                                                fontSize: 13.0,
+                                                fontWeight: FontWeight.w700,
+                                                color: Colors.white,
+                                                fontFamily: 'Inter',
+                                              ),
                                             ),
-                                          ),
-                                        ],
+                                          ],
+                                        ),
                                       )
                                     ],
                                   )

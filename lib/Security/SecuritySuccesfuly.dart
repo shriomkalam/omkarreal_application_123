@@ -75,20 +75,20 @@ class _SecuritySuccesfulyState extends State<SecuritySuccesfuly> {
                   // SizedBox(
                   //   height: ScreenSize.size.height * 0.02,
                   // ),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(
-                        'Security',
-                        style: TextStyle(
-                          fontSize: 15.0,
-                          fontWeight: FontWeight.w700,
-                          color: Color(0xff09618E),
-                          fontFamily: 'Inter',
-                        ),
-                      ),
-                    ],
-                  ),
+                  // Row(
+                  //   mainAxisAlignment: MainAxisAlignment.center,
+                  //   children: [
+                  //     Text(
+                  //       'Security',
+                  //       style: TextStyle(
+                  //         fontSize: 15.0,
+                  //         fontWeight: FontWeight.w700,
+                  //         color: Color(0xff09618E),
+                  //         fontFamily: 'Inter',
+                  //       ),
+                  //     ),
+                  //   ],
+                  // ),
                   // SizedBox(
                   //   height: ScreenSize.size.height * 0.01,
                   // ),
@@ -99,7 +99,7 @@ class _SecuritySuccesfulyState extends State<SecuritySuccesfuly> {
                         children: [
                           Container(
                             // width: ScreenSize.size.width * 0.81,
-                            height: ScreenSize.size.height * 0.18,
+                            height: ScreenSize.size.height * 0.10,
                             // color: Colors.amber,
                             child: Column(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -107,7 +107,7 @@ class _SecuritySuccesfulyState extends State<SecuritySuccesfuly> {
                                 Container(
                                   // color: Colors.amber,
                                   width: ScreenSize.size.width * 0.61,
-                                  height: ScreenSize.size.height * 0.17,
+                                  height: ScreenSize.size.height * 0.10,
                                   child: Column(
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
@@ -144,38 +144,43 @@ class _SecuritySuccesfulyState extends State<SecuritySuccesfuly> {
               children: [
                 Container(
                   // color: Colors.amber,
-                  height: ScreenSize.size.height * 0.053,
+                  width: ScreenSize.size.width * 0.61,
+                  height: ScreenSize.size.height * 0.07,
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
-                      Container(
-                          height: ScreenSize.size.height * 0.053,
-                          width: ScreenSize.size.width * 0.25,
-                          child: ElevatedButton(
-                            style: ElevatedButton.styleFrom(
-                                primary: Color(0xff0060AF),
-                                // side:
-                                //     BorderSide(color: Colors.white, width: 1),
-                                shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(4.0))),
-                            child: Text(
-                              "ok",
-                              style: TextStyle(
-                                fontSize: 12.0,
-                                fontWeight: FontWeight.w300,
-                                color: Color(0xffFFFFFF),
-                                fontFamily: 'Inter',
+                      // Container(
+                      //     height: ScreenSize.size.height * 0.053,
+                      //     width: ScreenSize.size.width * 0.25,
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        children: [
+                          TextButton(
+                            child: Container(
+                              // color: Colors.amber,
+                              width: ScreenSize.size.width * 0.15,
+                              child: Text(
+                                'ok',
+                                style: TextStyle(fontSize: 24),
                               ),
                             ),
+                            style: TextButton.styleFrom(
+                                primary: Colors.teal,
+                                backgroundColor: Colors.white),
                             onPressed: () {
-                              Navigator.pushReplacement(
+                              Navigator.pop(context);
+                              Navigator.push(
                                 context,
                                 MaterialPageRoute(
-                                    builder: (context) => Drawer1(),
-                                    maintainState: false),
+                                  builder: (context) => const Drawer1(),
+                                ),
                               );
                             },
-                          ))
+                          ),
+                        ],
+                      )
+
+                      // )
                     ],
                   ),
                 )

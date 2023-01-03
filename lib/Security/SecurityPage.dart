@@ -409,7 +409,7 @@ class _SecurityState extends State<Security> {
                                                         },
                                                         itemPadding:
                                                             EdgeInsets.only(
-                                                                left: 30),
+                                                                left: 5),
                                                         // buttonHeight: 40,
                                                         // buttonWidth: 140,
                                                         // itemHeight: 40,
@@ -651,52 +651,36 @@ class _SecurityState extends State<Security> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Container(
-                          // color: Colors.amber,
-                          // height: ScreenSize.size.height * 0.06,
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.end,
-                            children: [
-                              Container(
-                                  // height: ScreenSize.size.height * 0.05,
-                                  // width: ScreenSize.size.width * 0.33,
-                                  child: ElevatedButton(
-                                style: ElevatedButton.styleFrom(
-                                    primary: Color(0xff0060AF),
-                                    // side:
-                                    //     BorderSide(color: Colors.white, width: 1),
-                                    shape: RoundedRectangleBorder(
-                                        borderRadius:
-                                            BorderRadius.circular(4.0))),
-                                child: Text(
-                                  "Submit Request",
-                                  style: TextStyle(
-                                    fontSize: 12.0,
-                                    fontWeight: FontWeight.w300,
-                                    color: Color(0xffFFFFFF),
-                                    fontFamily: 'Inter',
-                                  ),
-                                ),
-                                onPressed: () {
-                                  // Navigator.pushNamed(
-                                  //     context, '/ElectricSuccesfuly');
-                                  showDialog(
-                                      useRootNavigator: true,
-                                      context: context,
-                                      builder: (BuildContext context) {
-                                        return SecuritySuccesfuly();
-                                      });
-                                  // Navigator.push(
-                                  //   context,
-                                  //   MaterialPageRoute(
-                                  //       builder: (context) =>
-                                  //           const ElectricSuccesfuly(),
-                                  //       maintainState: true),
-                                  // );
-                                },
-                              ))
-                            ],
-                          ),
-                        )
+                            // height: ScreenSize.size.height * 0.05,
+                            width: ScreenSize.size.width * 0.36,
+                            child: OutlinedButton(
+                              onPressed: () {
+                                // Navigator.pushNamed(
+                                //     context, '/ElectricSuccesfuly');
+                                showDialog(
+                                    useRootNavigator: true,
+                                    context: context,
+                                    builder: (BuildContext context) {
+                                      return SecuritySuccesfuly();
+                                    });
+                                // Navigator.push(
+                                //   context,
+                                //   MaterialPageRoute(
+                                //       builder: (context) =>
+                                //           const ElectricSuccesfuly(),
+                                //       maintainState: true),
+                                // );
+                              },
+                              child: Text(
+                                'Request',
+                                style: TextStyle(color: Colors.white),
+                              ),
+                              style: OutlinedButton.styleFrom(
+                                shape: StadiumBorder(),
+                                backgroundColor:
+                                    Color.fromARGB(255, 30, 113, 197),
+                              ),
+                            ))
                       ],
                     ),
                     SizedBox(

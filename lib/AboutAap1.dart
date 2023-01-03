@@ -48,21 +48,6 @@ class About1 extends StatelessWidget {
       ),
       body: Stack(
         children: [
-          Container(
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Container(
-                  width: ScreenSize.size.width,
-                  // color: Colors.amber,
-                  child: Image.asset(
-                    "assets/images/lorries-outside-a-large-warehouse 2.png",
-                    fit: BoxFit.cover,
-                  ),
-                )
-              ],
-            ),
-          ),
           Center(
             child: Row(
               children: [
