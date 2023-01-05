@@ -1,8 +1,10 @@
 import 'dart:convert';
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
+import 'package:omkarreal_application_123/Cleaning/clean1.dart';
 import 'package:omkarreal_application_123/Tracerequest/TraceRequest.dart';
 import 'package:omkarreal_application_123/Water%20Supply/Notification.dart';
+import 'package:omkarreal_application_123/model/manages.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
@@ -15,6 +17,14 @@ import 'Repair/RepairPage.dart';
 import 'Security/SecurityPage.dart';
 import 'Water Supply/WaterSupplyPage.dart';
 import 'customdrawer.dart';
+import 'dart:convert';
+import 'dart:io';
+import 'dart:convert';
+import 'dart:io';
+import 'package:flutter/material.dart';
+import 'package:http/http.dart' as http;
+import 'package:flutter/material.dart';
+import 'package:http/http.dart';
 
 class Drawer1 extends StatefulWidget {
   const Drawer1({
@@ -25,19 +35,47 @@ class Drawer1 extends StatefulWidget {
   State<Drawer1> createState() => _Drawer1State();
 }
 
+Future<Manges?> gatPostById() async {
+  var response = await http.get(
+    Uri.parse(
+        'http://192.168.0.121:8000/service-api/get-service-request/?service_type=Cleaning'),
+    // headers: <String, String>{
+    //   HttpHeaders.acceptHeader: 'application/json',
+    //   HttpHeaders.contentTypeHeader: 'charset=UTF-8',
+    //   'Authorization':
+    //       "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiIxIiwianRpIjoiYTZiMmJmMzdiMWNkNDZmZjA1NzM1ZWI3MWQ3Yjc3NWFkYmNkZWRhY2E1NDBkNGZkZWI3NWNhOGRhN2JlZDNiMTAzMzFmMzgyYTg1NTY5OTciLCJpYXQiOjE2NjkyMTAwMDMuNzQ2MTMxODk2OTcyNjU2MjUsIm5iZiI6MTY2OTIxMDAwMy43NDYxMzQwNDI3Mzk4NjgxNjQwNjI1LCJleHAiOjE3MDA3NDYwMDMuNzQ0NDUzOTA3MDEyOTM5NDUzMTI1LCJzdWIiOiIxNTkiLCJzY29wZXMiOltdfQ.UWi7Pd6OILH2jRv_d1ytWY84qrY8Pli05zeRZgC0yMRtfEAPxeehO3OmWH8EK4D-owJzJFaWBdMmWiHC5fLpRQJam6FKUqmRlBx6kUpleS-Tj3eqiFY40bvD0Q2BSy8qaXdKUA1ujQiFoO_0SzyxF4sXCha7kwkgk6cBmxdGd27TGAlCYsh2vBQ0TFeEz1Bfbe6awUCZbiCBaR7QWQ5DyS2SsH0DnOW4jKdZf6sfWwF-bCfLG1vcLcjx1I06JXNAf-Aqfe3CZMe_lPeqFnba7WfWtYMcbX1ZE_2T2XrhPBqu4PPNqMiFu_J-Ev2ktVmMV8h-O59COUga-SjL43eXPTg5sFgNKjmjuFDjy1zTwdoj7kx7whL9BtMOLxFnFRRCNwKixVOFHBAsx-uRK7g6qm7tD9fdg72W2oyDBYadbIVLjHb-iye_L80cqjZox8o7o_IGGLkR5vvAV_tyj2pQ9MxklHQzR3p8et41L-im-tr1TUa3xOcLPUkEog6TuPvgHIBc9YqTMkNtjkBxWtN5ChTV-UHRWWr42L4Gd2Tro2ExN3_imfR5Q2bHBGBmUUwFcR8BDbPoebVod8xVFw8hmYWrVMwqjg9ueKTN4PxMnIkqZ7tORWSnZRtKxxOvESr5wvx07faeg6x5-y-LDpS7zcya1InotS8lW89Giev5N_I"
+    // },
+  );
+  print(response.body);
+  if (response.statusCode == 200) {
+    print(response);
+    return Manges.fromJson(json.decode(response.body));
+  } else {
+    // If the response was umexpected, throw an error.
+    throw Exception('Failed to load post');
+  }
+}
+
 class _Drawer1State extends State<Drawer1> {
   Future<SharedPreferences> prefs = SharedPreferences.getInstance();
   late DateTime today;
   var data1;
   var data;
-
+  late Future<Manges?> post;
   // get drawer => null;
   @override
   void initState() {
     super.initState();
+    post = gatPostById();
     today = DateTime.now();
     checkLogin1();
   }
+
+  // void initState() {
+  //   super.initState();
+  //   today = DateTime.now();
+  //   checkLogin1();
+  // }
 
   void checkLogin() async {
     SharedPreferences perf = await SharedPreferences.getInstance();
